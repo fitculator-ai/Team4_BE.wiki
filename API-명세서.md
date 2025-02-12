@@ -1,10 +1,10 @@
 # Fitculator 4팀 백엔드 API 명세서입니다.
 
-### 회원가입 요청 
+회원가입 요청 
 
 
-# POST /api/signup
-# 설명: 새로운 사용자를 등록합니다.(소셜 로그인)
+URI: POST /api/signup
+설명: 새로운 사용자를 등록합니다.(소셜 로그인)
 
         {
             "user_name" : "string",
@@ -16,7 +16,7 @@
             "photo_url" : []
         }
 
-# 회원가입 응답
+회원가입 응답
 
 {
     “message” : “회원가입 성공”,
@@ -30,5 +30,4 @@
     “phone” : “string”,
     “create_at” : date,
     “photo_url” : []
-    }
 }
