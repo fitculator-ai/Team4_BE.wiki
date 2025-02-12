@@ -18,3 +18,21 @@
     "creat_at": "date",
     "photo_url": []
 }
+
+### 응답 본문
+
+```json
+{
+    "message": "회원가입 성공",
+    "user": {
+        "id": int,
+        "name": "string",
+        "nickname": "string",
+        "age": int,
+        "gender": "string",
+        "email": "string",
+        "phone": "string",
+        "create_at": "date",
+        "photo_url": []
+    }
+}
