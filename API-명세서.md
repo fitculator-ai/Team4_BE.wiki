@@ -12,7 +12,7 @@
 ```json
 {
 "message" : "포인트 조회 성공",
-"user_id" : "int",
+"user_id" : int,
 "point" : "int"
 }
 ``` 
