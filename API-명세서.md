@@ -25,10 +25,10 @@
 {
     "message": "회원가입 성공",
     "user": {
-        "id": int,
+        "id": "int",
         "name": "string",
         "nickname": "string",
-        "age": int,
+        "age": "int",
         "gender": "string",
         "email": "string",
         "phone": "string",
