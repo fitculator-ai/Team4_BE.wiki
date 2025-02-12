@@ -14,11 +14,11 @@
     "user_nickname": "string",
     "user_email": "string",
     "user_phone_num": "string",
-    "user_age": int,
+    "user_age": "int",
     "creat_at": "date",
     "photo_url": []
 }
-
+```
 ### 응답 본문
 
 ```json
@@ -36,3 +36,4 @@
         "photo_url": []
     }
 }
+```
