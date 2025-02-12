@@ -18,6 +18,7 @@ URI: POST /api/signup
 
 회원가입 응답
 
+```
 {
     “message” : “회원가입 성공”,
     “user”: { 
@@ -31,3 +32,4 @@ URI: POST /api/signup
     “create_at” : date,
     “photo_url” : []
 }
+```
