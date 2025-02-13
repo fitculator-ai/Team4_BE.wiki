@@ -7,10 +7,9 @@
 * 운동 추가
 * 운동 기록 수정
 * 운동 기록 삭제
+* 유산소 리스트
+* 근력 리스트
 * 유저 리스트(로그인 대용)
-
-**포인트**: api/points
-**운동 기록**: api/exercise-log
 
 ### 1-1.  포인트 조회
 **URI**: GET /api/points/weekly?user_id={user_id}
