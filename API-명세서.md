@@ -94,29 +94,29 @@
 
 ```json
 {
-“message” : “이전 운동기록이 없습니다.”,
-“user_name” : “홍길동”
+	"message" : "이전 운동기록이 없습니다.",
+	"user_name" : "홍길동"
 }
 ``` 
 ### 응답 본문2
 
 ```json
 {
-	“name” : “홍길동”,
-	“heartbeat” : “80”
-	“exercise_records” : [
+	"name" : "홍길동",
+	"heartbeat" : "80"
+	"exercise_records" : [
 	{
-		"exercise” : “사이클”,
-		"end_time” : “2025/2/12”,
-		"duration” : “220”,
-		"heartbeat” : “120”,
-		"intensity": “매우낮음”
+		"exercise" : "사이클",
+		"end_time" : "2025/2/12",
+		"duration" : "220",
+		"heartbeat" : "120",
+		"intensity": "매우낮음"
 	},
 	{
-		“exercise” : “달리기”,
-		“end_time” : “2025/2/12”,
-		“duration” : “30”,
-		“heartbeat” : “100”,
+		"exercise" : "달리기",
+		"end_time" : "2025/2/12",
+		"duration" : "30",
+		"heartbeat" : "100",
 		"intensity": “매우낮음”
 	},
 	]
