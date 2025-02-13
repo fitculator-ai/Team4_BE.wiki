@@ -1,6 +1,8 @@
 # 4팀 백엔드 API 명세서
 
-## 1. 홈화면(포인트 조회, 근력운동 횟수, 운동 기록, +버튼)
+## 1. 홈화면(포인트 조회, 근력운동 횟수 조회, 운동 기록 조회, 운동 추가, 운동 기록 수정, 운동 기록 삭제, 운동 상세 조회) & 유저 리스트(로그인 대용)
+**포인트**: api/points
+**운동 기록**: api/exercise-log
 
 ### 1-1.  포인트 조회
 **URI**: GET /api/points/weekly?user_id={user_id}
@@ -58,30 +60,48 @@
 ```json
 {
 "user_id" : "123",
-"exercise_type" : "유/무산소",
 "exercise_name" : "등산",
+"exercise_type" : "[유산소, 근력]",
+"avg_bpm" : "123",
+"max_bpm" : "123",
 "end_at" : "YYYY-MM-DD HH:MM:SS",
 "duration" : "30",
-"avg_bpm" : "123",
-"max_bpm" : "123"
-"exercise_intensity" : "높음"
+"earned_point" : "30",
+"exercise_intensity" : "높음",
+"exercise_detail" : "힘들다"
 }
 ```
 
 ### 응답 본문
 ```json
 {
-"message" : "기록 저장이 완료되었습니다",
+"message" : "기록 저장이 완료되었습니다",[{
 "user_id" : "123",
-"exercise_type" : "유/무산소",
 "exercise_name" : "등산",
+"exercise_type" : "[유산소, 근력]",
+"avg_bpm" : "123",
+"max_bpm" : "123",
 "end_at" : "YYYY-MM-DD HH:MM:SS",
 "duration" : "30",
-"avg_bpm" : "123",
-"max_bpm" : "123"
-"exercise_intensity" : "높음"
+"earned_point" : "30",
+"exercise_intensity" : "높음",
+"exercise_detail" : "힘들다"
+}]
 }
 ```
+### 1-5. 운동 기록 수정
+**URI**: PATCH api/exercise-logs/
+
+**설명**: 운동 기록을 항목별로 수정합니다.
+
+### 요청 본문 ex) 운동 이름만 바꾸고싶다(등산 -> 하이킹)
+```json
+{"exercise_name" : "하이킹"}
+```
+
+### 응답 본문
+```json
+{"message" : "변경이 완료되었습니다", [{"exercise_name" : "하이킹"}]}
 
 ## 2. 마이페이지(마이페이지 조회, 수정)
 ### 2-1. 마이페이지 조회(get_profile)
