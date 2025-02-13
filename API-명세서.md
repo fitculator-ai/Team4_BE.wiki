@@ -124,7 +124,7 @@
 }
 ```
 ### 1-7. 유산소, 근력 리스트
-**URI**: GET api/cardio-exercise?exercise_type={type}
+**URI**: GET api/exercise?exercise_type={type}
 
 **설명**: 운동 로그 추가 시, 유산소운동 리스트를 반환합니다. 유산소/근력 버튼 클릭하면 클릭한 값이 type에 저장됩니다.
 ### 응답 본문
