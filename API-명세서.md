@@ -18,7 +18,7 @@
 ``` 
 
 1-2. 근력운동 횟수
-**URI**: GET /api/training-logs/strength/count?user_id={user_id}&date={today}
+**URI**: GET /api/training-logs/strength/count?user_id={user_id}
 
 **설명**: 유저의 일주일간 근력 운동 횟수를 조회합니다.
 
@@ -32,17 +32,9 @@
 ```
 
 1-3. 운동 기록
-**URI**: GET api/training-logs?user_id={user_id}&date={today}
+**URI**: GET api/training-logs?user_id={user_id}
 
 **설명**: 유저가 이번주에 한 운동의 기록을 가져옵니다. 운동 획득 포인트, 운동의 이름, 끝난 시간, 진행한 시간, 운동 강도 등이 포함됩니다.
-
-### 요청 본문
-```json
-{
-"user_id" : "123",
-"date" : "YYYY-MM-DD"
-}
-```
 
 ### 응답 본문
 ```json
@@ -57,5 +49,22 @@
 }
 ```
 
-1-4. + 버튼(운동 기록 추가)
+###1-4. + 버튼(운동 기록 추가)
 **URI**: POST api/training-logs/
+
+**설명**: 유저가 운동기록을 직접 추가합니다. 
+
+### 요청 본문
+```json
+{
+"user_id" : "123",
+"training_type" : "유/무산소",
+"training_name" : "등산",
+"end_at" : "YYYY-MM-DD HH:MM:SS",
+"duration" : "30",
+"avg_bpm" : "123",
+"max_bpm" : "123"
+"training_intensity" : "높음"
+}
+```
+
