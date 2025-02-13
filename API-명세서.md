@@ -124,7 +124,7 @@
 ``` 
 
 ### 2-2. 프로필수정(edit_profile)
-**URI**: PUT /api/PUT/edit_profile?user_id=123
+**URI**: PUT /api/edit_profile?user_id=123
 
 
 **설명**: 사용자의 정보를 수정합니다.
