@@ -106,10 +106,10 @@
 	“heartbeat” : “80”
 	“exercise_records” : [
 	{
-		“exercise” : “사이클”,
-		“end_time” : “2025/2/12”,
-		“duration” : “220”,
-		“heartbeat” : “120”,
+		"exercise” : “사이클”,
+		"end_time” : “2025/2/12”,
+		"duration” : “220”,
+		"heartbeat” : “120”,
 		"intensity": “매우낮음”
 	},
 	{
