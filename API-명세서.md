@@ -122,7 +122,7 @@
 {
 "message" : "삭제 완료
 }
-
+```
 ### 1-7. 유산소, 근력 리스트
 **URI**: GET api/cardio-exercise?exercise_type={type}
 
