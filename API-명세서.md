@@ -83,4 +83,46 @@
 }
 ```
 
+## 2. 마이페이지(마이페이지 조회, 수정)
+### 2-1.  마이페이지 조회(get_profile)
+**URI**: GET /api/get_profile?user_id=123&date=2025-02-13
+
+
+**설명**: 사용자의 정보를 조회합니다.
+
+### 응답 본문1
+
+```json
+{
+	“message” : “이전 운동기록이 없습니다.”,
+	“user_name” : “홍길동”
+}
+``` 
+### 응답 본문2
+
+```json
+{
+	“name” : “홍길동”,
+	“heartbeat” : “80”
+	“exercise_records” : [
+	{
+		“exercise” : “사이클”,
+		“end_time” : “2025/2/12”,
+		“duration” : “220”,
+		“heartbeat” : “120”,
+		"intensity": “매우낮음”
+	},
+	{
+		“exercise” : “달리기”,
+		“end_time” : “2025/2/12”,
+		“duration” : “30”,
+		“heartbeat” : “100”,
+		"intensity": “매우낮음”
+	},
+
+	]
+}
+``` 
+
+
 
