@@ -111,6 +111,28 @@
 {"message" : "변경이 완료되었습니다", [{"exercise_name" : "하이킹"}]}
 ```
 
+### 1-6. 운동 기록 삭제
+**URI**: DELETE api/exercise-logs?user_id={user_id}&id={id}
+
+**설명**: 유저의 운동기록을 삭제합니다.
+
+### 응답 본문
+```json
+{
+{
+"message" : "삭제 완료
+}
+
+### 1-7. 유산소, 근력 리스트
+**URI**: GET api/cardio-exercise?exercise_type={type}
+
+**설명**: 운동 로그 추가 시, 유산소운동 리스트를 반환합니다. 유산소/근력 버튼 클릭하면 클릭한 값이 type에 저장됩니다.
+### 응답 본문
+```json
+["하이킹", "등산", "달리기", "걷기", "HIIT"]
+["벤치프레스", "스쿼트", "데드리프트"]
+```
+
 ## 2. 마이페이지(마이페이지 조회, 수정)
 ### 2-1. 마이페이지 조회(get_profile)
 **URI**: GET /api/get_profile?user_id=123&date=2025-02-13
