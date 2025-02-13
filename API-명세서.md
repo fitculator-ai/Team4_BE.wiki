@@ -132,7 +132,7 @@
 ### 요청 본문
 ```json
 {
-	"user_id" : number,
+	"user_id" : 123,
 	"name" : "홍길동",
 	"nickname" : "null",
 	"birth" : "2023/1/10"
