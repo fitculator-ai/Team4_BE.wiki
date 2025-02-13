@@ -84,7 +84,7 @@
 ```
 
 ## 2. 마이페이지(마이페이지 조회, 수정)
-### 2-1.  마이페이지 조회(get_profile)
+### 2-1. 마이페이지 조회(get_profile)
 **URI**: GET /api/get_profile?user_id=123&date=2025-02-13
 
 
@@ -117,11 +117,33 @@
 		"end_time" : "2025/2/12",
 		"duration" : "30",
 		"heartbeat" : "100",
-		"intensity": “매우낮음”
+		"intensity": "매우낮음"
 	},
 	]
 }
 ``` 
 
+### 2-2. 프로필수정(edit_profile)
+**URI**: GET /api/PUT/edit_profile
 
 
+**설명**: 사용자의 정보를 수정합니다.
+
+### 요청 본문
+```json
+{
+	"user_id" : number,
+	"name" : "홍길동",
+	"nickname" : "null",
+	"birth" : "2023/1/10"
+}
+```
+
+### 응답 본문
+```json
+{
+	"name" : "홍길동",
+	"nickname" : "null",
+	"birth" : "2023/1/10"
+}
+```
