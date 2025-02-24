@@ -133,66 +133,351 @@
 ["벤치프레스", "스쿼트", "데드리프트"]
 ```
 
-## 2. 마이페이지(마이페이지 조회, 수정)
-### 2-1. 마이페이지 조회(get_profile)
-**URI**: GET /api/get_profile?user_id=123&date=2025-02-13
+## 2. 유저(유저 생성, 상세정보 생성, 로그인, 로그아웃)
 
 
-**설명**: 사용자의 정보를 조회합니다.
+### 2-1. 유저 생성
+**URI**: POST /api/user/create-user
 
-### 응답 본문1
+
+**설명**: 사용자를 생성합니다.
+
+
+
+### 요청 본문 
+** 필수
 
 ```json
 {
-	"message" : "이전 운동기록이 없습니다.",
-	"user_name" : "홍길동"
+  ** ”email”: “string@string.com”,		
+  ** ”name”: "string33",
+  "token": "string"
 }
-``` 
-### 응답 본문2
+
+```
+
+### 응답 본문
 
 ```json
 {
-	"name" : "홍길동",
-	"heartbeat" : "80"
-	"exercise_records" : [
-	{
-		"exercise" : "사이클",
-		"end_time" : "2025/2/12",
-		"duration" : "220",
-		"heartbeat" : "120",
-		"intensity": "매우낮음"
-	},
-	{
-		"exercise" : "달리기",
-		"end_time" : "2025/2/12",
-		"duration" : "30",
-		"heartbeat" : "100",
-		"intensity": "매우낮음"
-	},
-	]
+  "email": "string@string.com",
+  "name": "string33",
+  "id": 18,
+  "token": null
 }
 ``` 
 
-### 2-2. 프로필수정(edit_profile)
-**URI**: PUT /api/edit_profile?user_id=123
+
+### 2-2 유저 상세정보 생성
+**URI**: POST /api/user/create-user-details
 
 
-**설명**: 사용자의 정보를 수정합니다.
+**설명**: 사용자의 세부정보를 생성합니다.
 
-### 요청 본문
+
+
+### 요청 본문 
+
 ```json
 {
-	"name" : "홍길동",
-	"nickname" : "null",
-	"birth" : "2023/1/10"
+**  "user_id": 18,
+"user_nickname": "string",
+"exercise_issue": "string",
+"exercise_goal": "string",
+"resting_bpm": 0,
+"height": 0,
+** “birth”:  “2025-02-24T01:12:30.793Z”,
+"device": "string",
+"profile_image": "string"
+}
+
+```
+
+### 응답 본문
+
+```json
+{
+  "user_id": 18,
+  "user_nickname": "string33",
+  "exercise_goal": "string11",
+  "height": 60,
+  "device": "string11",
+  "exercise_issue": "string33",
+  "id": 13,
+  "resting_bpm": 70,
+  "birth": "2025-02-24T01:20:20.040000",
+  "profile_image": "string"
+}
+
+```
+
+### 2-3 로그인
+**URI**: POST /api/user/login
+
+
+**설명**: 사용자가 로그인하고 임시 jwt토큰을 저장
+
+
+
+### 요청 본문 
+
+```json
+{
+**  “email”: "string22",
+}
+
+```
+
+### 응답 본문
+
+```json
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdHJpbmcyMiIsImV4cCI6MTc0MDM2MjUyMH0.DOZdMarQCJvLB2gOjfNCTIKO6eM1zK9o8VMAIWJnvP8",
+  "token_type": "bearer"
+}
+
+
+```
+
+### 2-4 로그아웃
+**URI**: POST /api/user/logout
+
+
+**설명**: 사용자가 로그아웃합니다.
+
+
+### 요청 본문 
+
+```json
+{
+**  “email”: "string22",
+}
+
+```
+
+### 응답 본문
+
+```json
+{
+  "message": "로그아웃 되었습니다."
+}
+
+```
+
+## 3. 마이페이지 (유저 조회, 상세정보 조회, 프로필 수정, 안정심박수 조회, 안정심박수 설정, 운동량 조회)
+### 3-1. 마이페이지 유저 조회
+**URI**: POST /api/mypage/get-user
+
+
+**설명**: 사용자 정보를 조회합니다.
+
+
+### 요청 본문 
+
+```json
+{
+**  “email”: "string22",
 }
 ```
 
 ### 응답 본문
+
 ```json
 {
-	"name" : "홍길동",
-	"nickname" : "null",
-	"birth" : "2023/1/10"
+  "email": "string22",
+  "name": "string3333",
+  "id": 17,
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdHJpbmcyMiIsImV4cCI6MTc0MDM2MjcxOX0.JKl8MIV3StsVDm9Lt1NkOzoShdBKMj1DDW0a9dgbyXw"
+}
+
+```
+### 3-2. 유저 상세정보 조회
+**URI**: POST /api/mypage/get-user
+
+
+**설명**: 사용자의 상세정보를 조회합니다.
+
+
+### 요청 본문 
+
+```json
+{
+**  “user_id”: "18",
+}
+
+```
+### 응답 본문
+
+```json
+{
+  "user_id": 17,
+  "user_nickname": "test00",
+  "exercise_issue": "test777",
+  "exercise_goal": "test0000",
+  "resting_bpm": 80,
+  "height": 170,
+  "birth": "2025-02-20T01:20:20.040000",
+  "device": "test333",
+  "profile_image": "test11"
+}
+
+```
+### 3-3. 유저 프로필 수정
+**설명**: 사용자의 상세정보를 수정합니다.
+
+
+### 요청 본문 
+
+```json
+{
+**  “user_id”: "18",
+}
+{
+  "user_nickname": "test333",
+  "exercise_issue": "test10",
+  "exercise_goal": "test777",
+  "resting_bpm": 100,
+  "height": 180,
+  "birth": "2025-02-14T01:40:45.672Z",
+  "device": "test111",
+  "profile_image": "test333"
+}
+
+```
+### 응답 본문
+
+```json
+{
+  "user_nickname": "test333",
+  "exercise_issue": "test10",
+  "exercise_goal": "test777",
+  "resting_bpm": 100,
+  "height": 180,
+  "birth": "2025-02-14T01:40:45.672000",
+  "device": "test111",
+  "profile_image": "test3333"
+}
+
+
+```
+### 3-4. 유저 안정심박수 조회
+**URI**: GET /api/mypage/resting-heart-rate
+
+
+**설명**: 사용자의 안정심박수를 조회합니다.
+
+
+### 요청 본문 
+
+```json
+{
+**  “user_id”: "17",
 }
 ```
+### 응답 본문
+
+```json
+{
+  "resting_bpm": 100
+}
+
+
+```
+### 3-5. 유저 안정심박수 설정
+**URI**: PUT /api/mypage/put-resting-heart-rate
+
+
+**설명**: 사용자의 안정심박수를 수정합니다.
+
+
+### 요청 본문 
+
+```json
+{
+**  “user_id”: "17",
+**  “resting_bpm”: "110",
+}
+```
+### 응답 본문
+
+```json
+{
+  "msg": "resting_bpm이 성공적으로 업데이트되었습니다.",
+  "resting_bpm": 110
+}
+
+
+### 3-6. 마이페이지 운동량 조회(지난 4주)
+**URI**: GET /api/mypage/get-exercise-logs
+
+
+**설명**: 사용자의 지난 4주간 운동기록을 조회합니다.
+
+
+### 요청 본문 
+
+```json
+{
+**  “user_id”: "17",
+}
+```
+### 응답 본문
+
+```json
+[
+  {
+    "week_start": "2025-02-24",
+    "week_end": "2025-03-02",
+    "logs": []
+  },
+  {
+    "week_start": "2025-02-17",
+    "week_end": "2025-02-23",
+    "logs": [
+      {
+        "user_id": 3,
+        "exercise_name": "벤치프레스",
+        "avg_bpm": 30,
+        "max_bpm": 120,
+        "duration": 30,
+        "end_at": "2025-02-20T14:25:00",
+        "exercise_intensity": "매우 낮음",
+        "earned_point": 20,
+        "exercise_note": "test"
+      }
+    ]
+  },
+  {
+    "week_start": "2025-02-10",
+    "week_end": "2025-02-16",
+    "logs": [
+      {
+        "user_id": 3,
+        "exercise_name": "랫풀다운",
+        "avg_bpm": 50,
+        "max_bpm": 160,
+        "duration": 30,
+        "end_at": "2025-02-10T00:44:00",
+        "exercise_intensity": "매우 낮음",
+        "earned_point": 30,
+        "exercise_note": null
+      },
+      {
+        "user_id": 3,
+        "exercise_name": "랫풀다운",
+        "avg_bpm": 50,
+        "max_bpm": 160,
+        "duration": 30,
+        "end_at": "2025-02-10T00:44:00",
+        "exercise_intensity": "매우 낮음",
+        "earned_point": 30,
+        "exercise_note": null
+      }
+    ]
+  },
+  {
+    "week_start": "2025-02-03",
+    "week_end": "2025-02-09",
+    "logs": []
+  }
+]
